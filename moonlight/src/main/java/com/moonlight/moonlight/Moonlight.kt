@@ -27,7 +27,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -37,6 +40,8 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 
@@ -64,7 +69,15 @@ fun Moonlight(
     absorbClicks: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
+    // Targets report root coordinates, but the overlay draws in this Box's space, which is only
+    // the root's when Moonlight fills the window (not inside a bottom sheet, for instance).
+    var containerOrigin by remember { mutableStateOf(Offset.Zero) }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .onGloballyPositioned { containerOrigin = it.positionInRoot() }
+    ) {
         // Main App Content
         content()
 
@@ -76,7 +89,7 @@ fun Moonlight(
             } ?: emptyList()
 
             MoonlightOverlay(
-                boundsList = currentTargetBounds,
+                boundsList = currentTargetBounds.map { it.translate(-containerOrigin) },
                 overlayColor = colors.overlayColor,
                 absorbInput = absorbClicks,
                 onDismiss = { state.dismiss() }
