@@ -53,10 +53,8 @@ fun Modifier.moonlightTarget(
     state: MoonlightState,
     id: String
 ): Modifier = this.onGloballyPositioned { coordinates ->
-    if (state.isVisible) {
-        val position = coordinates.positionInRoot()
-        val size = coordinates.size.toSize()
-        state.targetBounds[id] = Rect(position, size)
-    }
+    // Recorded even while hidden: a target that doesn't move is never re-reported, so skipping it
+    // here would leave it without bounds once the walkthrough is shown.
+    state.targetBounds[id] = Rect(coordinates.positionInRoot(), coordinates.size.toSize())
 }
 
