@@ -16,9 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -245,7 +242,7 @@ private fun MoonlightCard(
                             contentColor = colors.actionButtonContentColor
                         )
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(MoonlightIcons.ArrowBack, contentDescription = "Back")
                     }
                 } else {
                     Spacer(modifier = Modifier.width(ButtonDefaults.MinWidth)) // Placeholder to keep spacing
@@ -272,7 +269,7 @@ private fun MoonlightCard(
                     if (stepIndex == totalSteps - 1) {
                         Text(endText)
                     } else {
-                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Next")
+                        Icon(MoonlightIcons.ArrowForward, contentDescription = "Next")
                     }
                 }
             }

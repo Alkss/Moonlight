@@ -1,6 +1,6 @@
 # Moonlight 🌑
 
-Moonlight is a lightweight, modern Jetpack Compose library for creating beautiful, guided app walkthroughs and feature showcases.
+Moonlight is a lightweight, modern Compose Multiplatform library (Android and iOS) for creating beautiful, guided app walkthroughs and feature showcases.
 
 <div align="center">
   <img src="app/src/main/java/com/moonlight/myapplication/art/screenshot1.png" width="300" alt="Moonlight Screenshot 1" />
@@ -13,20 +13,24 @@ Moonlight is a lightweight, modern Jetpack Compose library for creating beautifu
 *   **System Bar Awareness**: Automatically handles status bar and navigation bar insets to ensure content is never obscured.
 *   **Target Highlighting**: Uses a rounded "cutout" effect (12dp corner radius) to highlight specific UI components with an 8dp padding for breathing room.
 *   **Simple State Management**: Driven by a simple state object to control visibility and step progression.
-*   **Composable-First**: Built entirely with Jetpack Compose modifiers and components.
-*   **Customizable Interaction**: Optional `dismissOnClick` parameter to control user flow.
+*   **Composable-First**: Built entirely with Compose modifiers and components.
+*   **Customizable Interaction**: Optional `absorbClicks` parameter to control user flow.
 
 ## Installation
 
-Add the dependency to your module's `build.gradle.kts`:
+Add JitPack to the repositories in your `settings.gradle.kts`:
 
 ```kotlin
-dependencies {
-    implementation("com.github.Alkss:Moonlight:v1.0.0")
-}
+maven { url = uri("https://jitpack.io") }
 ```
 
-*Note: Replace `1.0.0` with the latest version.*
+Then add the dependency, in `commonMain` for a multiplatform module or in `dependencies` for an Android one:
+
+```kotlin
+implementation("com.github.Alkss.Moonlight:moonlight:v1.1.0")
+```
+
+Up to v1.0.7 the library was Android-only and published as `com.github.Alkss:Moonlight`.
 
 ## Usage
 
@@ -65,7 +69,7 @@ Wrap your screen content (e.g., `Scaffold` or root `Column`) with the `Moonlight
 Moonlight(
     state = moonlightState,
     steps = steps,
-    dismissOnClick = true // Optional: Dismiss tutorial by clicking background
+    absorbClicks = false // Optional: Dismiss tutorial by clicking background
 ) {
     // Your actual screen content goes here
     MyScreenContent(moonlightState)
@@ -106,7 +110,7 @@ Button(onClick = { moonlightState.isVisible = true }) {
 The `Moonlight` composable accepts several parameters:
 
 *   **overlayColor**: Color of the darkened background (default: `Color.Black.copy(alpha = 0.7f)`).
-*   **dismissOnClick**: Whether clicking the overlay (outside the card) dismisses the tutorial (default: `false`).
+*   **absorbClicks**: Whether the overlay (outside the card) swallows clicks instead of dismissing the tutorial (default: `true`).
 
 ## License
 
